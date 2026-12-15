@@ -14,7 +14,17 @@ const root = fileURLToPath(new URL('../../../', import.meta.url));
 const temporaryDirectories: string[] = [];
 afterEach(() => temporaryDirectories.splice(0).forEach((directory) => rmSync(directory, { recursive: true, force: true })));
 
-test.each(['sync_from_upstream.yaml', 'sync_from_upstream_test.yaml'])('%s updates tutorial schemas without replacing their content', (file) => {
+const starterConfigPath = 'tutorial-start-config/config.json';
+const starterMarkdownPath = 'tutorial-start-config/assets/introduction.md';
+const registrationCases = [
+  { scenario: 'older upstream ref', starterFiles: [], registerStarter: false },
+  { scenario: 'missing starter Markdown', starterFiles: [starterConfigPath], registerStarter: false },
+  { scenario: 'complete starter', starterFiles: [starterConfigPath, starterMarkdownPath], registerStarter: true },
+];
+
+test.each(['sync_from_upstream.yaml', 'sync_from_upstream_test.yaml'].flatMap((file) => registrationCases.map((scenario) => ({ file, ...scenario }))))('$file updates tutorial schemas and handles $scenario', ({
+  file, starterFiles, registerStarter,
+}) => {
   const workflow = parse(readFileSync(resolve(root, '.github/workflows', file), 'utf8')) as { jobs: { sync: { steps: Step[] } } };
   const step = workflow.jobs.sync.steps.find(({ name }) => name === 'Reset global.json to template state with upstream schema version')!;
   const directory = mkdtempSync(resolve(tmpdir(), 'revisit-template-sync-'));
@@ -24,8 +34,16 @@ test.each(['sync_from_upstream.yaml', 'sync_from_upstream_test.yaml'])('%s updat
   writeFileSync(resolve(directory, 'public/global.json'), JSON.stringify({ $schema: schema, configsList: ['upstream-demo'], configs: { demo: {} } }));
   const files = ['config.json', 'replication-config.json', '_answers/config.json', '_answers/replication-config.json'];
   files.forEach((name) => writeFileSync(resolve(directory, 'public/tutorial', name), JSON.stringify({ $schema: 'old', studyMetadata: { title: name }, sequence: { components: ['custom'] } })));
+  starterFiles.forEach((name) => {
+    mkdirSync(resolve(directory, 'public', name, '..'), { recursive: true });
+    writeFileSync(resolve(directory, 'public', name), 'fixture');
+  });
   execFileSync('bash', ['-e', '-c', step.run!], { cwd: directory });
-  expect(JSON.parse(readFileSync(resolve(directory, 'public/global.json'), 'utf8'))).toEqual({ $schema: schema, configsList: ['tutorial-start-config'], configs: { 'tutorial-start-config': { path: 'tutorial-start-config/config.json' } } });
+  expect(JSON.parse(readFileSync(resolve(directory, 'public/global.json'), 'utf8'))).toEqual({
+    $schema: schema,
+    configsList: registerStarter ? ['tutorial-start-config'] : [],
+    configs: registerStarter ? { 'tutorial-start-config': { path: starterConfigPath } } : {},
+  });
   files.forEach((name) => expect(JSON.parse(readFileSync(resolve(directory, 'public/tutorial', name), 'utf8'))).toEqual({
     $schema: schema.replace('GlobalConfigSchema.json', 'StudyConfigSchema.json'),
     studyMetadata: { title: name },

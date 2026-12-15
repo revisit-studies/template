@@ -78,12 +78,22 @@ jobs:
       - name: Reset global.json to template state with upstream schema version
         run: |
           # After the reset, public/global.json is upstream's full study list.
-          # Keep the upstream schema URL and register the introduction-only tutorial
-          # as a regular study so it is visible to new template users immediately.
+          # Keep the upstream schema URL and register the starter study when its
+          # files are available. Older upstream refs don't include it.
           node -e "
             const fs = require('fs');
             const upstream = JSON.parse(fs.readFileSync('public/global.json', 'utf8'));
-            const template = { '\$schema': upstream['\$schema'], configsList: ['tutorial-start-config'], configs: { 'tutorial-start-config': { path: 'tutorial-start-config/config.json' } } };
+            const starterId = 'tutorial-start-config';
+            const starterConfig = starterId + '/config.json';
+            const starterMarkdown = starterId + '/assets/introduction.md';
+            const hasStarter = [starterConfig, starterMarkdown].every(
+              (file) => fs.statSync('public/' + file, { throwIfNoEntry: false })?.isFile(),
+            );
+            const template = {
+              '\$schema': upstream['\$schema'],
+              configsList: hasStarter ? [starterId] : [],
+              configs: hasStarter ? { [starterId]: { path: starterConfig } } : {},
+            };
             fs.writeFileSync('public/global.json', JSON.stringify(template, null, 2) + '\n');
 
             // Preserve tutorial content while following the upstream schema release.
