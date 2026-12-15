@@ -4,7 +4,7 @@ Create your own interactive, web-based data online experiment by setting up your
 
 To get started with this template, see the instructions on [how to use this template](https://revisit.dev/docs/getting-started/installation/#starting-from-the-template-repository-recommended).
 
-To see anything on the page you'll be serving, you will need to set up a [basic study](https://revisit.dev/docs/getting-started/your-first-study/).
+If your template was synced from reVISit 3.1 or later, open **How Study Cards Appear in ReVISit** under **Studies** on the landing page to see how a study config becomes a card. To add your own study, follow [Setting Up Your First Study](https://revisit.dev/docs/getting-started/your-first-study/).
 
 For general tutorials and documentation on reVISit, see the [reVISit website](https://revisit.dev). 
 
