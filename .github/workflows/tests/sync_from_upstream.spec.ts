@@ -14,7 +14,17 @@ const root = fileURLToPath(new URL('../../../', import.meta.url));
 const temporaryDirectories: string[] = [];
 afterEach(() => temporaryDirectories.splice(0).forEach((directory) => rmSync(directory, { recursive: true, force: true })));
 
-test.each(['sync_from_upstream.yaml', 'sync_from_upstream_test.yaml'])('%s updates tutorial schemas without replacing their content', (file) => {
+const starterConfigPath = 'tutorial-start-config/config.json';
+const starterMarkdownPath = 'tutorial-start-config/assets/introduction.md';
+const registrationCases = [
+  { scenario: 'older upstream ref', starterFiles: [], registerStarter: false },
+  { scenario: 'missing starter Markdown', starterFiles: [starterConfigPath], registerStarter: false },
+  { scenario: 'complete starter', starterFiles: [starterConfigPath, starterMarkdownPath], registerStarter: true },
+];
+
+test.each(['sync_from_upstream.yaml', 'sync_from_upstream_test.yaml'].flatMap((file) => registrationCases.map((scenario) => ({ file, ...scenario }))))('$file updates tutorial schemas and handles $scenario', ({
+  file, starterFiles, registerStarter,
+}) => {
   const workflow = parse(readFileSync(resolve(root, '.github/workflows', file), 'utf8')) as { jobs: { sync: { steps: Step[] } } };
   const step = workflow.jobs.sync.steps.find(({ name }) => name === 'Reset global.json to template state with upstream schema version')!;
   const directory = mkdtempSync(resolve(tmpdir(), 'revisit-template-sync-'));
@@ -24,8 +34,16 @@ test.each(['sync_from_upstream.yaml', 'sync_from_upstream_test.yaml'])('%s updat
   writeFileSync(resolve(directory, 'public/global.json'), JSON.stringify({ $schema: schema, configsList: ['upstream-demo'], configs: { demo: {} } }));
   const files = ['config.json', 'replication-config.json', '_answers/config.json', '_answers/replication-config.json'];
   files.forEach((name) => writeFileSync(resolve(directory, 'public/tutorial', name), JSON.stringify({ $schema: 'old', studyMetadata: { title: name }, sequence: { components: ['custom'] } })));
+  starterFiles.forEach((name) => {
+    mkdirSync(resolve(directory, 'public', name, '..'), { recursive: true });
+    writeFileSync(resolve(directory, 'public', name), 'fixture');
+  });
   execFileSync('bash', ['-e', '-c', step.run!], { cwd: directory });
-  expect(JSON.parse(readFileSync(resolve(directory, 'public/global.json'), 'utf8'))).toEqual({ $schema: schema, configsList: [], configs: {} });
+  expect(JSON.parse(readFileSync(resolve(directory, 'public/global.json'), 'utf8'))).toEqual({
+    $schema: schema,
+    configsList: registerStarter ? ['tutorial-start-config'] : [],
+    configs: registerStarter ? { 'tutorial-start-config': { path: starterConfigPath } } : {},
+  });
   files.forEach((name) => expect(JSON.parse(readFileSync(resolve(directory, 'public/tutorial', name), 'utf8'))).toEqual({
     $schema: schema.replace('GlobalConfigSchema.json', 'StudyConfigSchema.json'),
     studyMetadata: { title: name },
@@ -39,7 +57,7 @@ test.each(['sync_from_upstream.yaml', 'sync_from_upstream_test.yaml'])('%s keeps
   const directory = mkdtempSync(resolve(tmpdir(), 'revisit-template-prune-'));
   temporaryDirectories.push(directory);
   const retained = [
-    'public/tutorial/config.json', 'public/libraries/vlat/config.json', 'public/revisitAssets/logo.svg',
+    'public/tutorial/config.json', 'public/tutorial-start-config/config.json', 'public/tutorial-start-config/assets/introduction.md', 'public/libraries/vlat/config.json', 'public/revisitAssets/logo.svg',
     'public/revisitUtilities/revisit-communicate.js', 'public/404.html', 'public/vite.svg', 'public/global.json', 'public/README.md',
     'src/public/tutorial/Example.tsx', 'src/public/libraries/drawing/assets/Drawing.tsx',
     'src/public/example-brush-interactions/assets/BrushPlot.tsx',
@@ -94,7 +112,7 @@ test.each(['sync_from_upstream.yaml', 'sync_from_upstream_test.yaml'])('%s prese
   temporaryDirectories.push(directory);
   const files = [
     '.env', 'README.md', '.github/workflows/deploy_website.yaml', 'public/README.md',
-    'public/tutorial/config.json', 'src/public/tutorial/Example.tsx',
+    'public/tutorial/config.json', 'public/tutorial-start-config/config.json', 'public/tutorial-start-config/assets/introduction.md', 'src/public/tutorial/Example.tsx',
     '.github/workflows/sync_from_upstream.yaml', '.github/workflows/sync_from_upstream_test.yaml',
     '.github/workflows/tests/deploy_website.spec.ts', '.github/workflows/tests/sync_from_upstream.spec.ts',
     '.github/workflows/tests/404.spec.ts', 'public/404.html',
@@ -116,6 +134,10 @@ test.each(['sync_from_upstream.yaml', 'sync_from_upstream_test.yaml'])('%s prese
   rmSync(resolve(directory, '.github/workflows/tests/sync_from_upstream.spec.ts'));
   git('add', '-A');
   git('commit', '-m', 'Upstream reset');
-  execFileSync('bash', ['-e', '-c', step.run!], { cwd: directory, env: { ...process.env, TEMPLATE_HEAD: templateHead } });
-  files.forEach((path) => expect(readFileSync(resolve(directory, path), 'utf8')).toBe(`template:${path}`));
+  const upstreamHead = git('rev-parse', 'HEAD').trim();
+  execFileSync('bash', ['-e', '-c', step.run!], { cwd: directory, env: { ...process.env, TEMPLATE_HEAD: templateHead, UPSTREAM_SHA: upstreamHead } });
+  files.forEach((path) => {
+    const expected = ['public/tutorial-start-config/config.json', 'public/tutorial-start-config/assets/introduction.md'].includes(path) ? `upstream:${path}` : `template:${path}`;
+    expect(readFileSync(resolve(directory, path), 'utf8')).toBe(expected);
+  });
 });

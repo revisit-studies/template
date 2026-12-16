@@ -84,12 +84,22 @@ jobs:
       - name: Reset global.json to template state with upstream schema version
         run: |
           # After the reset, public/global.json is upstream's full study list.
-          # Extract only the $schema URL from it, then write back the template
-          # version (empty study list) so the schema version always stays current.
+          # Keep the upstream schema URL and register the starter study when its
+          # files are available. Older upstream refs don't include it.
           node -e "
             const fs = require('fs');
             const upstream = JSON.parse(fs.readFileSync('public/global.json', 'utf8'));
-            const template = { '\$schema': upstream['\$schema'], configsList: [], configs: {} };
+            const starterId = 'tutorial-start-config';
+            const starterConfig = starterId + '/config.json';
+            const starterMarkdown = starterId + '/assets/introduction.md';
+            const hasStarter = [starterConfig, starterMarkdown].every(
+              (file) => fs.statSync('public/' + file, { throwIfNoEntry: false })?.isFile(),
+            );
+            const template = {
+              '\$schema': upstream['\$schema'],
+              configsList: hasStarter ? [starterId] : [],
+              configs: hasStarter ? { [starterId]: { path: starterConfig } } : {},
+            };
             fs.writeFileSync('public/global.json', JSON.stringify(template, null, 2) + '\n');
 
             // Preserve tutorial content while following the upstream schema release.
@@ -106,7 +116,7 @@ jobs:
           # Top-level public/: keep shared assets, utilities, and tutorial study assets.
           # All other studies and extras brought in by the reset are removed.
           KEEP_PUBLIC=(
-            "libraries" "tutorial" "revisitAssets" "revisitUtilities"
+            "libraries" "tutorial" "tutorial-start-config" "revisitAssets" "revisitUtilities"
             "404.html" "vite.svg" "global.json" "README.md"
           )
           for item in public/*; do
