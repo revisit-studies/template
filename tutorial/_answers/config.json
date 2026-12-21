@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/revisit-studies/study/v3.0.0/src/parser/StudyConfigSchema.json",
+  "$schema": "https://raw.githubusercontent.com/revisit-studies/study/v3.1.0/src/parser/StudyConfigSchema.json",
   "studyMetadata": {
     "title": "A tutorial that you will build with us",
     "version": "development",
@@ -432,7 +432,12 @@
           "id": "fruits",
           "prompt": "Pick the fruits for your smoothie:",
           "type": "checkbox",
-          "options": ["Apple", "Banana", "Mango", "Strawberry"],
+          "options": [
+            "Apple",
+            "Banana",
+            "Mango",
+            "Strawberry"
+          ],
           "required": true
         }
       ]

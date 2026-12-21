@@ -1,5 +1,11 @@
 {
-  "$schema": "https://raw.githubusercontent.com/revisit-studies/study/v3.0.0/src/parser/GlobalConfigSchema.json",
-  "configsList": [],
-  "configs": {}
+  "$schema": "https://raw.githubusercontent.com/revisit-studies/study/v3.1.0/src/parser/GlobalConfigSchema.json",
+  "configsList": [
+    "tutorial-start-config"
+  ],
+  "configs": {
+    "tutorial-start-config": {
+      "path": "tutorial-start-config/config.json"
+    }
+  }
 }

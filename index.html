@@ -1,10 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-revisit-app-shell lang="en">
   <head>
+    <link rel="preload" href="/template/global.json" as="fetch" crossorigin="anonymous">
+
     <meta charset="UTF-8" />
+    <link rel="icon" href="/template/revisitAssets/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/template/revisitAssets/favicon.svg" />
+    <link rel="apple-touch-icon" href="/template/revisitAssets/apple-touch-icon.png" />
+    <link rel="manifest" href="/template/revisitAssets/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ReVISit</title>
+    <!-- The landing route sets the same title. Link preview, canonical, and robots tags are added at build time by scripts/link-previews.mjs. -->
+    <title>Interactive Visualization User Studies | ReVISit</title>
+    <meta name="description" content="Studies built with reVISit, an open-source framework for designing, running, and analyzing user studies of interactive data visualizations." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "ReVISit Studies",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web browser",
+        "browserRequirements": "Requires JavaScript.",
+        "isAccessibleForFree": true,
+        "isBasedOn": "https://github.com/revisit-studies/study",
+        "softwareHelp": { "@type": "WebSite", "name": "reVISit documentation", "url": "https://revisit.dev/" }
+      }
+    </script>
 
     <!-- Required for react browser router on GitHub pages -->
     <script type="text/javascript">
@@ -29,50 +49,54 @@
       }(window.location))
     </script>
 
-    <script type="module" crossorigin src="/template/assets/index-DJ9AAzGI.js"></script>
-    <link rel="modulepreload" crossorigin href="/template/assets/rolldown-runtime-C0FnF6B9.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/jsx-runtime-CKeovgl0.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/floating-ui.react-dom-DBWRj6GH.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/DirectionProvider-Cpw9laf0.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/Box-BifeGuB-.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/get-size-BYlna3Tp.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/Center-BkogN1KS.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/value-1_8YraFq.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/src-CBDwZDsU.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/defaultLocale-xNPunHPA.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/defaultLocale-CxryeJm7.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/XAxisBar-Ry4Ndt4v.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/UnstyledButton-DDWnVZBq.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/use-resize-observer-Chsty0bD.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/Loader-FaOb5R2a.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/Stack-PKcRswnd.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/init-ZlXS9mIS.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/linear-NpHfGHf9.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/ordinal-BdBDtYTt.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/time-GL7kPTJw.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/Tableau10-C-q0Q2RN.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/YAxis-CpFqI7lq.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/Paintbrush-CRbkX_BK.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/Scatter-CpIzvUsc.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/useStudyState-BXzg6xlM.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/vlatQ-CfRPDrcR.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/VlatTrial-nGxf8O1E.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/lodash.debounce-TDfGIcr0.js">
+    <script type="module" crossorigin src="/template/assets/index-D28SHSZQ.js"></script>
+    <link rel="modulepreload" crossorigin href="/template/assets/rolldown-runtime-BCiCTKAo.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/jsx-runtime-CHz6-3Cy.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/react-dom-DNuGYv3Z.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/use-id-BS3yxG3K.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/Box-CNWjTRL3.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/get-size-DgV-vNvp.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/get-contrast-color-Pyt0yGJE.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/use-merged-ref-Dc3clzUV.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/Transition-1WzmxggU.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/use-uncontrolled-1YQx6-k2.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/SegmentedControl-DzO0SIaP.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/Loader-C6RM2Rrg.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/UnstyledButton-5CbnLjIf.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/CloseButton-BTYZvRHr.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/Input-Dqz3ELPq.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/get-default-z-index-yYa8620z.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/DirectionProvider-D7iBqlJe.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/floating-ui.react-dom-DbaP2DdK.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/Tooltip-DWBlKAea.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/create-safe-context-DK6k9j71.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/LoadingOverlay-C2w_FJyv.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/createReactComponent-C-cVIYT7.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/tslib.es6-DteQjo3r.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/Combination-rgnhf358.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/storageEngineHooks-BrE5A3Bv.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/core-CAhpTBfQ.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/provenance-DxflbvHI.js">
     <link rel="modulepreload" crossorigin href="/template/assets/preload-helper-BhjkMVlF.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/axis-ChvWZg1j.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/Scatter-CgVsDjUk.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/core-DrGgzIQk.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/provenance-ByVXIcQU.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/max-Db0q5_zr.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/band-C545rH6b.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/path-B_0haWDX.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/math-Bi_r_ZWc.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/array-BifhSqXX.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/step-CqgdNM3U.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/YAxisBar-DNV56R8a.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/utils-BH3kYm3x.js">
-    <link rel="modulepreload" crossorigin href="/template/assets/types-B3sXyyMq.js">
-    <link rel="stylesheet" crossorigin href="/template/assets/index-BUch6dtG.css">
+    <link rel="modulepreload" crossorigin href="/template/assets/utils-d5TR-1Kq.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/v4-DDdyfk2q.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/gamepadButtons-BuoJ-ef1.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/Button-DxUlLskz.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/Text-DNfhKJkP.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/Flex-DxosrSvS.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/Prefix-CG2LmBar.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/useStudyRecordings-8TLteqhw.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/globalStoreHistory-CieJH7f-.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/useStoredAnswer-CpNPr4IT.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/useRecording-cT_Fha8h.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/use-move-C5JrafKV.js">
+    <link rel="modulepreload" crossorigin href="/template/assets/Slider.module-CHWDQ6X3.js">
+    <link rel="stylesheet" crossorigin href="/template/assets/index-CoPUJHhS.css">
+      <meta property="og:type" content="website" />
+    <meta property="og:title" content="Home | ReVISit" />
+    <meta property="og:description" content="reVISit: Reproducible and Powerful Visualization User Studies" />
+    <meta property="og:image" content="/template/revisitAssets/social-card.png" />
+    <meta name="twitter:card" content="summary" />
   </head>
   <body style="margin: 0;">
     <style>
@@ -91,6 +115,20 @@
       }
     </style>
 
-    <div id="root"></div>
+    <!-- Fallback for crawlers and visitors without JavaScript; React replaces it on mount. -->
+    <div id="root">
+      <main style="max-width: 640px; margin: 48px auto; padding: 0 16px; font-family: system-ui, sans-serif; line-height: 1.5;">
+        <h1>ReVISit Studies</h1>
+        <p>
+          Studies built with reVISit, an open-source framework for designing, running, and analyzing user studies of interactive data visualizations.
+          Study designers write a JSON study configuration, and reVISit handles the participant flow, data collection, and analysis.
+        </p>
+        <p>
+          Learn more on the <a href="https://revisit.dev/">reVISit website</a>, follow the <a href="https://revisit.dev/docs/getting-started/">getting started guide</a>,
+          or view the source on <a href="https://github.com/revisit-studies/study">GitHub</a>.
+        </p>
+        <noscript><p>These studies run in your browser and need JavaScript.</p></noscript>
+      </main>
+    </div>
   </body>
 </html>

@@ -1,0 +1,1 @@
+var e=`/template/`;export{e as t};

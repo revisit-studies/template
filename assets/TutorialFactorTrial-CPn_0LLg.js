@@ -1,0 +1,1 @@
+import e from"./ReactExample-B7opG2sS.js";import{t}from"./jsx-runtime-CHz6-3Cy.js";var n=t(),r={cars:{x:`Miles per Gallon`,y:`Weight (lbs)`,category:`Origin`},penguin:{x:`Body Mass (g)`,y:`Flipper Length (mm)`,category:`Species`}};function i({parameters:t,...i}){return(0,n.jsx)(e,{...i,parameters:{...t,...r[t.dataset],ids:`id`}})}export{i as default};
