@@ -1,0 +1,1 @@
+import{C as e,E as t,g as n,mt as r,r as i,t as a}from"./utils-D3dzglPo.js";function o(){let{funcIndex:o}=r(),s=e(),c=i(),l=a(),u=o&&typeof c==`number`?`${s[c]}_${c}_${l}_${n(o)}`:`${l}_${c}`;return t(e=>e.answers[u])}export{o as t};
